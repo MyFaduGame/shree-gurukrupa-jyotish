@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Shree Guru Krupa Jyotish Karyalaya · Est. 1938 | astr0bot Launching 2027</title>
+  <meta name="description" content="Shree Guru Krupa Jyotish Karyalaya — 88+ years of classical Vedic astrology heritage since 1938. Announcing the 2027 launch of astr0bot: आपकी जीवन यात्रा का साथी." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Serif Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #040407;
+      --bg-elevated: rgba(255, 255, 255, 0.04);
+      --bg-elevated-hover: rgba(255, 255, 255, 0.065);
+      --border-specular: rgba(255, 255, 255, 0.14);
+      --border-gold: rgba(251, 191, 36, 0.35);
+      --gold-luminous: #FBBF24;
+      --gold-champagne: #FDE68A;
+      --bronze-warm: #D97706;
+      --text-primary: #F8FAFC;
+      --text-secondary: rgba(248, 250, 252, 0.72);
+      --text-muted: rgba(248, 250, 252, 0.48);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-devanagari: 'Noto Serif Devanagari', serif;
+      --radius-pill: 9999px;
+      --radius-card: 28px;
+      --radius-subcard: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Ambient Deep Space Canvas */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Ambient Radial Vignette */
+    .ambient-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(251, 191, 36, 0.08) 0%, rgba(217, 119, 6, 0.03) 34%, transparent 65%),
+        radial-gradient(circle at 80% 75%, rgba(251, 191, 36, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at center, transparent 45%, rgba(4, 4, 7, 0.78) 100%);
+    }
+
+    /* Layout Container */
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Liquid Glass Surface Primitive */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.055) 0%,
+        rgba(255, 255, 255, 0.025) 55%,
+        rgba(251, 191, 36, 0.02) 100%
+      );
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid var(--border-specular);
+      box-shadow:
+        0 24px 64px -16px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 24px rgba(255, 255, 255, 0.015);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease;
+    }
+
+    .liquid-glass:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* 1. Floating Liquid Glass Header */
+    .floating-header-wrap {
+      position: sticky;
+      top: 18px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      margin-top: 18px;
+    }
+
+    .floating-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      max-width: 680px;
+      padding: 10px 14px 10px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(12, 12, 18, 0.62);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .om-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      font-family: var(--font-devanagari);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold-luminous);
+      background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.24), rgba(217, 119, 6, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .est-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(217, 119, 6, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.25);
+    }
+
+    /* 2. Hero Section */
+    .hero-section {
+      padding: 68px 0 44px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lineage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--gold-champagne);
+      background: rgba(251, 191, 36, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-bottom: 26px;
+      box-shadow: 0 4px 24px rgba(251, 191, 36, 0.08);
+    }
+
+    .lineage-pill .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--gold-luminous);
+      box-shadow: 0 0 10px var(--gold-luminous);
+    }
+
+    .hero-headline {
+      font-size: clamp(2.15rem, 5.2vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      max-width: 880px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 55%, rgba(253, 230, 138, 0.88) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subheadline {
+      font-size: clamp(1.02rem, 2vw, 1.24rem);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 690px;
+      margin: 0 auto 48px;
+      letter-spacing: -0.01em;
+    }
+
+    /* 2027 Flagship Spotlight Card */
+    .spotlight-card {
+      width: 100%;
+      max-width: 860px;
+      border-radius: var(--radius-card);
+      padding: 36px 36px 38px;
+      text-align: left;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.065) 0%,
+        rgba(251, 191, 36, 0.045) 48%,
+        rgba(255, 255, 255, 0.025) 100%
+      );
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      box-shadow:
+        0 32px 80px -20px rgba(0, 0, 0, 0.82),
+        0 0 60px -15px rgba(251, 191, 36, 0.14),
+        inset 0 1px 0 0 rgba(253, 230, 138, 0.3);
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .spotlight-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .astr0bot-brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .astr0bot-wordmark {
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+
+    .astr0bot-wordmark .zero-accent {
+      color: var(--gold-luminous);
+      text-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+    }
+
+    .astr0bot-tagline {
+      font-family: var(--font-devanagari);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 500;
+      color: var(--gold-champagne);
+      letter-spacing: 0.01em;
+    }
+
+    .launching-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #040407;
+      background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 55%, #F59E0B 100%);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.42);
+    }
+
+    .spotlight-description {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+
+    .spotlight-description strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Interactive Waitlist Form */
+    .waitlist-form {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .waitlist-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .waitlist-input-icon {
+      position: absolute;
+      left: 16px;
+      color: rgba(253, 230, 138, 0.65);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .waitlist-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 18px 0 44px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(4, 4, 7, 0.55);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .waitlist-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .waitlist-input:focus {
+      border-color: var(--gold-luminous);
+      background: rgba(4, 4, 7, 0.78);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+    }
+
+    .waitlist-btn {
+      height: 52px;
+      padding: 0 26px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #040407;
+      background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 50%, #D97706 100%);
+      box-shadow:
+        0 8px 28px -4px rgba(251, 191, 36, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    .waitlist-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow:
+        0 12px 34px -4px rgba(251, 191, 36, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .waitlist-btn:active {
+      transform: translateY(0);
+    }
+
+    .waitlist-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--gold-champagne);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      align-items: center;
+      gap: 10px;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .waitlist-feedback.is-visible {
+      display: flex;
+    }
+
+    .waitlist-feedback.is-error {
+      color: #FCA5A5;
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.32);
+    }
+
+    /* Section Spacing & Editorial Headers */
+    .editorial-section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-luminous);
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.18;
+    }
+
+    /* 3. About Us Narrative Card */
+    .narrative-card {
+      border-radius: var(--radius-card);
+      padding: 40px 42px;
+      margin-bottom: 24px;
+    }
+
+    .narrative-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .narrative-paragraph {
+      font-size: 1.05rem;
+      line-height: 1.78;
+      color: var(--text-secondary);
+    }
+
+    .narrative-paragraph strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .narrative-quote-box {
+      margin-top: 6px;
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.07), rgba(255, 255, 255, 0.02));
+      border-left: 3px solid var(--gold-luminous);
+      border-top: 1px solid rgba(251, 191, 36, 0.18);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 1.02rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--gold-champagne);
+    }
+
+    /* 3-Milestone Heritage Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .milestone-card {
+      border-radius: var(--radius-subcard);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .milestone-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+
+    .milestone-card.is-future {
+      border-color: rgba(251, 191, 36, 0.3);
+      background: linear-gradient(
+        155deg,
+        rgba(251, 191, 36, 0.07) 0%,
+        rgba(255, 255, 255, 0.03) 100%
+      );
+    }
+
+    .milestone-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-luminous);
+      margin-bottom: 14px;
+    }
+
+    .milestone-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold-champagne);
+    }
+
+    .milestone-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .milestone-title code {
+      font-family: var(--font-sans);
+      color: var(--gold-luminous);
+      font-weight: 700;
+    }
+
+    .milestone-desc {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .milestone-desc strong {
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    /* 4. Core Pillars Grid (4 Compact Glass Cards) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .pillar-card {
+      border-radius: var(--radius-subcard);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.32);
+      background: var(--bg-elevated-hover);
+    }
+
+    .pillar-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-luminous);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(217, 119, 6, 0.06));
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.25);
+    }
+
+    .pillar-title {
+      font-size: 1.03rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.38;
+      color: var(--text-primary);
+    }
+
+    .pillar-sub {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-top: -8px;
+    }
+
+    /* 5. Minimalist Footer */
+    .site-footer {
+      margin-top: 44px;
+      padding: 36px 0 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .footer-primary-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .footer-om {
+      font-family: var(--font-devanagari);
+      color: var(--gold-luminous);
+      font-size: 1.1rem;
+    }
+
+    .footer-divider {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .footer-flagship {
+      color: var(--gold-champagne);
+    }
+
+    .footer-contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .footer-contact-link:hover {
+      color: var(--gold-champagne);
+      border-color: rgba(251, 191, 36, 0.36);
+      background: rgba(251, 191, 36, 0.07);
+    }
+
+    .footer-copyright {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Subtle Entrance Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints (Tablet & Mobile 390px) */
+    @media (max-width: 960px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .floating-header-wrap {
+        top: 12px;
+        margin-top: 12px;
+        padding: 0 12px;
+      }
+
+      .floating-header {
+        padding: 8px 10px 8px 12px;
+        gap: 8px;
+      }
+
+      .om-emblem {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+      }
+
+      .brand-title {
+        font-size: 0.8rem;
+      }
+
+      .est-badge {
+        padding: 4px 9px;
+        font-size: 0.64rem;
+        letter-spacing: 0.08em;
+      }
+
+      .hero-section {
+        padding: 44px 0 32px;
+      }
+
+      .lineage-pill {
+        font-size: 0.73rem;
+        padding: 6px 13px;
+        margin-bottom: 20px;
+      }
+
+      .hero-subheadline {
+        margin-bottom: 34px;
+      }
+
+      .spotlight-card {
+        padding: 24px 20px 26px;
+        border-radius: 24px;
+      }
+
+      .waitlist-form {
+        flex-direction: column;
+      }
+
+      .waitlist-btn {
+        width: 100%;
+      }
+
+      .editorial-section {
+        padding: 40px 0;
+      }
+
+      .narrative-card {
+        padding: 26px 20px;
+        border-radius: 24px;
+      }
+
+      .narrative-quote-box {
+        padding: 16px 18px;
+        font-size: 0.96rem;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .pillar-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 20px 18px;
+        gap: 14px;
+      }
+
+      .pillar-text-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .pillar-sub {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Deep Space Starfield & Golden Orbital Rings Canvas -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- 1. Floating Liquid Glass Header -->
+  <header class="floating-header-wrap">
+    <nav class="floating-header" aria-label="Brand Navigation">
+      <a href="#top" class="brand-identity">
+        <span class="om-emblem" aria-hidden="true">ॐ</span>
+        <span class="brand-title">Shree Guru Krupa Jyotish Karyalaya</span>
+      </a>
+      <span class="est-badge">EST. 1938</span>
+    </nav>
+  </header>
+
+  <main id="top" class="page-wrapper">
+    <!-- 2. Hero Section — Heritage & 2027 Launch Announcement -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="lineage-pill reveal is-visible">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>88+ Years of Vedic Lineage · Est. 1938</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-headline reveal is-visible">
+        Shree Guru Krupa Jyotish Karyalaya
+      </h1>
+
+      <p class="hero-subheadline reveal is-visible">
+        Carrying forward three generations of classical Jyotish wisdom from our forefathers since 1938—now entering a new digital era.
+      </p>
+
+      <!-- 2027 Flagship Announcement Spotlight Card -->
+      <div class="spotlight-card liquid-glass reveal is-visible" role="region" aria-label="astr0bot 2027 Launch Announcement">
+        <div class="spotlight-top-row">
+          <div class="astr0bot-brand-group">
+            <h2 class="astr0bot-wordmark">astr<span class="zero-accent">0</span>bot</h2>
+            <span class="astr0bot-tagline" lang="hi">आपकी जीवन यात्रा का साथी</span>
+          </div>
+          <span class="launching-badge">
+            <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+            LAUNCHING IN 2027
+          </span>
+        </div>
+
+        <p class="spotlight-description">
+          <strong>astr0bot</strong> is our upcoming digital platform uniting our family’s authentic Parashari &amp; Vedic consultation heritage with precision AI Panchang, Shubh Muhurat computation, and live Acharya guidance—engineered to bring trusted Shastric clarity to your life journey wherever you are.
+        </p>
+
+        <form id="waitlist-form" class="waitlist-form" novalidate>
+          <div class="waitlist-input-wrap">
+            <span class="waitlist-input-icon" aria-hidden="true">
+              <i data-lucide="bell-ring" style="width: 17px; height: 17px;"></i>
+            </span>
+            <input
+              id="waitlist-input"
+              type="text"
+              class="waitlist-input"
+              placeholder="Enter your email or WhatsApp for 2027 launch updates"
+              aria-label="Enter your email or WhatsApp for 2027 launch updates"
+              required
+            />
+          </div>
+          <button type="submit" class="waitlist-btn">
+            <span>Notify Me in 2027</span>
+            <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+          </button>
+        </form>
+
+        <div id="waitlist-feedback" class="waitlist-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. About Us — Our Lineage Since 1938 -->
+    <section id="about" class="editorial-section" aria-labelledby="about-heading">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Our Heritage &amp; Evolution</span>
+        <h2 id="about-heading" class="section-heading">About Us — A Sacred Legacy Since 1938</h2>
+      </div>
+
+      <!-- Narrative Story Card -->
+      <article class="narrative-card liquid-glass reveal">
+        <div class="narrative-grid">
+          <p class="narrative-paragraph">
+            Founded in <strong>1938</strong> by our forefathers, <strong>Shree Guru Krupa Jyotish Karyalaya</strong> has stood for over eight decades as a trusted sanctuary of classical Vedic astrology. Across generations, we have been dedicated to guiding families, entrepreneurs, and seekers through authentic Janam Kundli analysis, auspicious Shubh Muhurat selection, Kundli matchmaking, and sacred Vedic rituals rooted in unbroken scriptural discipline.
+          </p>
+          <blockquote class="narrative-quote-box">
+            “What began on handwritten Kundli scrolls in 1938 is now evolving for the modern world. While preserving the exact Shastric principles passed down through generations, we are continuing our forefathers' mission digitally—making authentic Jyotish accessible anywhere through astr0bot in 2027.”
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- 3-Milestone Heritage Timeline -->
+      <div class="timeline-grid">
+        <article class="milestone-card liquid-glass reveal">
+          <div>
+            <div class="milestone-step">
+              <span class="milestone-step-num">01</span>
+              <span>Origin</span>
+            </div>
+            <h3 class="milestone-title">1938 · The Foundation</h3>
+            <p class="milestone-desc">
+              Established by our forefathers with deep devotion to classical Parashari Jyotish, Panchang calculation, and personal family consultations.
+            </p>
+          </div>
+        </article>
+
+        <article class="milestone-card liquid-glass reveal">
+          <div>
+            <div class="milestone-step">
+              <span class="milestone-step-num">02</span>
+              <span>Lineage</span>
+            </div>
+            <h3 class="milestone-title">Generations of Trust</h3>
+            <p class="milestone-desc">
+              Decades of guiding thousands of households across life milestones—from marriage matchmaking and Griha Pravesh Muhurats to spiritual remedies.
+            </p>
+          </div>
+        </article>
+
+        <article class="milestone-card liquid-glass is-future reveal">
+          <div>
+            <div class="milestone-step">
+              <span class="milestone-step-num">03</span>
+              <span>Next Chapter</span>
+            </div>
+            <h3 class="milestone-title">2027 · The Digital Evolution (<code>astr0bot</code>)</h3>
+            <p class="milestone-desc">
+              Continuing our sacred tradition digitally by launching <strong>astr0bot</strong>, blending timeless Vedic wisdom with modern AI precision.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Core Pillars of Shree Guru Krupa Jyotish -->
+    <section id="pillars" class="editorial-section" aria-labelledby="pillars-heading">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Shastric Practice</span>
+        <h2 id="pillars-heading" class="section-heading">Core Pillars of Shree Guru Krupa Jyotish</h2>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card liquid-glass reveal">
+          <div class="pillar-icon-box" aria-hidden="true">
+            <i data-lucide="compass" style="width: 21px; height: 21px;"></i>
+          </div>
+          <div class="pillar-text-group">
+            <h3 class="pillar-title">Janam Kundli &amp; Life Guidance</h3>
+            <p class="pillar-sub">Classical Parashari natal chart readings for clarity in career, family, and dharma.</p>
+          </div>
+        </div>
+
+        <div class="pillar-card liquid-glass reveal">
+          <div class="pillar-icon-box" aria-hidden="true">
+            <i data-lucide="sun" style="width: 21px; height: 21px;"></i>
+          </div>
+          <div class="pillar-text-group">
+            <h3 class="pillar-title">Shubh Muhurat &amp; Panchang</h3>
+            <p class="pillar-sub">Auspicious planetary timings for Griha Pravesh, ventures, and sacred beginnings.</p>
+          </div>
+        </div>
+
+        <div class="pillar-card liquid-glass reveal">
+          <div class="pillar-icon-box" aria-hidden="true">
+            <i data-lucide="orbit" style="width: 21px; height: 21px;"></i>
+          </div>
+          <div class="pillar-text-group">
+            <h3 class="pillar-title">Kundli Matchmaking</h3>
+            <p class="pillar-sub">In-depth Ashtakoota &amp; planetary compatibility analysis for lifelong harmony.</p>
+          </div>
+        </div>
+
+        <div class="pillar-card liquid-glass reveal">
+          <div class="pillar-icon-box" aria-hidden="true">
+            <i data-lucide="flame" style="width: 21px; height: 21px;"></i>
+          </div>
+          <div class="pillar-text-group">
+            <h3 class="pillar-title">Vedic Pooja &amp; Remedies</h3>
+            <p class="pillar-sub">Authentic Graha Shanti rituals, mantra sadhana, and scriptural upayas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Minimalist Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-primary-line">
+          <span><span class="footer-om" aria-hidden="true">ॐ</span> Shree Guru Krupa Jyotish Karyalaya (Est. 1938)</span>
+          <span class="footer-divider" aria-hidden="true">·</span>
+          <span class="footer-flagship">Upcoming Digital Flagship: astr0bot (2027)</span>
+        </div>
+
+        <a
+          href="mailto:namaste@shreegurukrupajyotish.com?subject=Consultation%20%2F%20astr0bot%202027%20Inquiry"
+          class="footer-contact-link"
+        >
+          <i data-lucide="mail" style="width: 15px; height: 15px; color: #FBBF24;"></i>
+          <span>namaste@shreegurukrupajyotish.com</span>
+        </a>
+
+        <p class="footer-copyright">
+          © 2026 Shree Guru Krupa Jyotish Karyalaya. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Initialize Lucide Icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // 1. Deep-Space Starfield, Warm Nebula & Golden Orbital Rings Canvas
+    (function initCosmosCanvas() {
+      const canvas = document.getElementById('cosmos-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let stars = [];
+      let time = 0;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createStars();
+      }
+
+      function createStars() {
+        const count = Math.min(Math.floor((width * height) / 7500), 210);
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          const isWarm = Math.random() > 0.72;
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 1.35 + 0.25,
+            baseAlpha: Math.random() * 0.55 + 0.15,
+            twinkleSpeed: Math.random() * 0.018 + 0.005,
+            phase: Math.random() * Math.PI * 2,
+            color: isWarm ? '253, 230, 138' : '248, 250, 252'
+          });
+        }
+      }
+
+      function drawOrbitalRings() {
+        const cx = width * 0.5;
+        const cy = Math.min(height * 0.28, 290);
+        const maxR = Math.max(width, height) * 0.52;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        const rings = [
+          { r: maxR * 0.34, speed: 0.00018, alpha: 0.09, dash: [4, 14], dot: true },
+          { r: maxR * 0.52, speed: -0.00012, alpha: 0.065, dash: [2, 22], dot: true },
+          { r: maxR * 0.74, speed: 0.00008, alpha: 0.045, dash: [6, 28], dot: false }
+        ];
+
+        rings.forEach((ring, idx) => {
+          ctx.save();
+          ctx.rotate(time * ring.speed * 60 + idx * 1.1);
+          ctx.beginPath();
+          ctx.setLineDash(ring.dash);
+          ctx.arc(0, 0, ring.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(251, 191, 36, ${ring.alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          if (ring.dot) {
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.arc(ring.r, 0, 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.55)';
+            ctx.shadowColor = 'rgba(251, 191, 36, 0.8)';
+            ctx.shadowBlur = 10;
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function render() {
+        time += 1;
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle Solar-Amber Nebula Core
+        const nebulaX = width * 0.5;
+        const nebulaY = Math.min(height * 0.24, 260);
+        const nebulaGrad = ctx.createRadialGradient(
+          nebulaX, nebulaY, 10,
+          nebulaX, nebulaY, Math.max(width * 0.45, 320)
+        );
+        nebulaGrad.addColorStop(0, 'rgba(251, 191, 36, 0.075)');
+        nebulaGrad.addColorStop(0.45, 'rgba(217, 119, 6, 0.028)');
+        nebulaGrad.addColorStop(1, 'rgba(4, 4, 7, 0)');
+        ctx.fillStyle = nebulaGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Celestial Astrolabe Orbital Rings
+        drawOrbitalRings();
+
+        // Twinkling Stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const alpha = s.baseAlpha + Math.sin(time * s.twinkleSpeed + s.phase) * 0.22;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.color}, ${Math.max(0.05, Math.min(0.9, alpha))})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      render();
+    })();
+
+    // 2. Interactive 2027 Launch Waitlist Form
+    (function initWaitlist() {
+      const form = document.getElementById('waitlist-form');
+      const input = document.getElementById('waitlist-input');
+      const feedback = document.getElementById('waitlist-feedback');
+
+      if (!form || !input || !feedback) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const value = input.value.trim();
+
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        const isPhone = /^\+?[0-9\s\-()]{7,18}$/.test(value);
+
+        if (!value || (!isEmail && !isPhone)) {
+          feedback.className = 'waitlist-feedback is-visible is-error';
+          feedback.textContent = 'Please enter a valid email address or WhatsApp number to receive 2027 launch updates.';
+          input.focus();
+          return;
+        }
+
+        try {
+          const existing = JSON.parse(localStorage.getItem('astr0bot_2027_waitlist') || '[]');
+          if (!existing.includes(value)) {
+            existing.push(value);
+            localStorage.setItem('astr0bot_2027_waitlist', JSON.stringify(existing));
+          }
+        } catch (_) {
+          // Graceful fallback in private browsing modes
+        }
+
+        feedback.className = 'waitlist-feedback is-visible';
+        feedback.textContent = 'Thank you — you will be the first to know when astr0bot launches in 2027 ✨';
+        input.value = '';
+      });
+    })();
+
+    // 3. Smooth Scroll Reveal Observer
+    (function initRevealObserver() {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
